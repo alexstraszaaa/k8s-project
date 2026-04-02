@@ -1,7 +1,7 @@
 stages:
   - build-worker
   - build-seed
-  - build-voe
+  - build-vote
   - build-result
   - security
 
