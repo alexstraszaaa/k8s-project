@@ -69,3 +69,4 @@ manifest-security:
     entrypoint: [""]
   script:
     - trivy config .
+    
