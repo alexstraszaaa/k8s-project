@@ -39,15 +39,16 @@ build_vote:
     - docker build -t $DOCKER_USER/final-project-vote:latest ./vote
     - docker push $DOCKER_USER/final-project-vote:latest
 
-build_worker:
-  extends: .build_template
-  stage: build-worker
-  tags:
-    - k8s-executor
-  script:
-    - sleep 5
-    - docker build -t $DOCKER_USER/final-project-worker:latest ./worker
-    - docker push $DOCKER_USER/final-project-worker:latest   
+#build_worker:
+#  extends: .build_template
+#  stage: build-worker
+#  tags:
+#    - k8s-executor
+#  script:
+#    - sleep 5
+#    - docker build -t $DOCKER_USER/final-project-worker:latest ./worker
+#    - docker push $DOCKER_USER/final-project-worker:latest   
+#takes 40 minutes to build for some reason (latest is in the dockerhub)
 
 build_result:
   extends: .build_template
@@ -69,4 +70,3 @@ manifest-security:
     entrypoint: [""]
   script:
     - trivy config .
-    
