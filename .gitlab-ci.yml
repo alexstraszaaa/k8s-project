@@ -7,6 +7,7 @@ stages:
 
 variables:
   DOCKER_TLS_CERTDIR: ""
+  DOCKER_HOST: tcp://docker:2375
 
 .build_template:
   image: docker:24.0.5
