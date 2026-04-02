@@ -26,8 +26,8 @@ build_seed_data:
     - k8s-executor
   script:
     - sleep 5
-    - docker build -t $DOCKER_USER/final-project-seed-data:$CI_COMMIT_SHORT_SHA ./seed-data
-    - docker push $DOCKER_USER/final-project-seed-data:$CI_COMMIT_SHORT_SHA
+    - docker build -t $DOCKER_USER/final-project-seed-data:latest ./seed-data
+    - docker push $DOCKER_USER/final-project-seed-data:latest
 
 build_vote:
   extends: .build_template
@@ -36,8 +36,8 @@ build_vote:
     - k8s-executor
   script:
     - sleep 5
-    - docker build -t $DOCKER_USER/final-project-vote:$CI_COMMIT_SHORT_SHA ./vote
-    - docker push $DOCKER_USER/final-project-vote:$CI_COMMIT_SHORT_SHA
+    - docker build -t $DOCKER_USER/final-project-vote:latest ./vote
+    - docker push $DOCKER_USER/final-project-vote:latest
 
 build_worker:
   extends: .build_template
@@ -46,8 +46,8 @@ build_worker:
     - k8s-executor
   script:
     - sleep 5
-    - docker build -t $DOCKER_USER/final-project-worker:$CI_COMMIT_SHORT_SHA ./worker
-    - docker push $DOCKER_USER/final-project-worker:$CI_COMMIT_SHORT_SHA   
+    - docker build -t $DOCKER_USER/final-project-worker:latest ./worker
+    - docker push $DOCKER_USER/final-project-worker:latest   
 
 build_result:
   extends: .build_template
@@ -56,8 +56,8 @@ build_result:
     - k8s-executor
   script:
     - sleep 5
-    - docker build -t $DOCKER_USER/final-project-result:$CI_COMMIT_SHORT_SHA ./result
-    - docker push $DOCKER_USER/final-project-result:$CI_COMMIT_SHORT_SHA   
+    - docker build -t $DOCKER_USER/final-project-result:latest ./result
+    - docker push $DOCKER_USER/final-project-result:latest  
 
 
 manifest-security:
