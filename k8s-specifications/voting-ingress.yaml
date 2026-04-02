@@ -1,0 +1,43 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: voting-app-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      rewrite ^/result/(.*)$ /$1 break;
+      rewrite ^/result$ / break;
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: akovaliovi.devops.tbc
+    http:
+      paths:
+      - path: /(app\.js|socket\.io\.js|angular\.min\.js|stylesheets/.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: result
+            port:
+              number: 80
+      - path: /socket\.io/.*
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: result
+            port:
+              number: 80
+      - path: /result
+        pathType: Prefix
+        backend:
+          service:
+            name: result
+            port:
+              number: 80
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: vote
+            port:
+              number: 8080
