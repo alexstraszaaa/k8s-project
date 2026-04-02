@@ -2,7 +2,7 @@ stages:
   - build
   - security
 
-build_template:
+.build_template:
   image: docker:latest
   services:
     - docker:dind
