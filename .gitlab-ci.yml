@@ -13,6 +13,7 @@ variables:
   services:
     - name: docker:24.0.5-dind
       alias: docker
+      command: ["--tls=false"]
   before_script:
     - echo "$DOCKER_TOKEN" | docker login -u "$DOCKER_USER" --password-stdin
 
