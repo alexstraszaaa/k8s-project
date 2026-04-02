@@ -1,5 +1,8 @@
 stages:
-  - build
+  - build-worker
+  - build-seed
+  - build-voe
+  - build-result
   - security
 
 variables:
@@ -19,7 +22,7 @@ variables:
 
 build_seed_data:
   extends: .build_template
-  stage: build
+  stage: build-seed
   tags:
     - k8s-executor
   script:
@@ -28,7 +31,7 @@ build_seed_data:
 
 build_vote:
   extends: .build_template
-  stage: build
+  stage: build-vote
   tags:
     - k8s-executor
   script:
@@ -37,7 +40,7 @@ build_vote:
 
 build_worker:
   extends: .build_template
-  stage: build
+  stage: build-worker
   tags:
     - k8s-executor
   script:
@@ -46,7 +49,7 @@ build_worker:
 
 build_result:
   extends: .build_template
-  stage: build
+  stage: build-result
   tags:
     - k8s-executor
   script:
