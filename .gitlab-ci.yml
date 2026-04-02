@@ -42,7 +42,7 @@ build_worker:
     - k8s-executor
   script:
     - docker build -t $DOCKER_USER/final-project-worker:$CI_COMMIT_SHORT_SHA ./worker
-    - docker push $DOCKER_USER/final-project-worker:$CI_COMMIT_SHORT_SHA
+    - docker push $DOCKER_USER/final-project-worker:$CI_COMMIT_SHORT_SHA   
 
 build_result:
   extends: .build_template
