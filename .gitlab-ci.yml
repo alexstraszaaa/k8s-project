@@ -4,6 +4,7 @@ stages:
   - build-vote
 #  - build-result
   - security
+  - deploy
 
 variables:
   DOCKER_TLS_CERTDIR: ""
