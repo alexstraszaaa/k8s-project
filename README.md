@@ -178,21 +178,9 @@ Ingress provides access to:
 
 ![Architecture](architecture.PNG)
 
-![ArgoCD](222.PNG)
-![ArgoCD](333.PNG)
-
-
-
-
-
-
-
-
-
-
-
+---
 ## ☸️ GitOps Deployment (ArgoCD)
 We use ArgoCD for continuous delivery. Below are the healthy states of our application and monitoring stacks as seen in the ArgoCD UI.
 
-![ArgoCD](222.png)
-![ArgoCD](333.png)
+![ArgoCD](222.PNG)
+![ArgoCD](333.PNG)
