@@ -176,10 +176,10 @@ Ingress provides access to:
 ---
 ## Architecture
 
-![Architecture](architecture.png)
+![Architecture](architecture.PNG)
 
-![ArgoCD](222.png)
-![ArgoCD](333.png)
+![ArgoCD](222.PNG)
+![ArgoCD](333.PNG)
 
 
 
