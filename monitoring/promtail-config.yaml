@@ -23,6 +23,6 @@ data:
           - source_labels: [__meta_kubernetes_pod_name]
             target_label: pod
           - source_labels: [__meta_kubernetes_pod_uid, __meta_kubernetes_container_name]
-            separator: /
+          - action: replace
             replacement: "/var/log/pods/**/*.log"
             target_label: __path__
