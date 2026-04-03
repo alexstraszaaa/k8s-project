@@ -10,7 +10,7 @@ data:
     positions:
       filename: /tmp/positions.yaml
     clients:
-      - url: 172.31.100.99:32002/loki/api/v1/push
+      - url: http://172.31.100.99:32002/loki/api/v1/push
     scrape_configs:
       - job_name: kubernetes-pods
         kubernetes_sd_configs:
