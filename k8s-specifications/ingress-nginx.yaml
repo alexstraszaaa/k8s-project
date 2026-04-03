@@ -10,10 +10,8 @@ metadata:
   name: ingress-nginx-controller
   namespace: ingress-nginx
 spec:
-  # This is the key change for MetalLB
   type: LoadBalancer
   loadBalancerIP: 172.31.100.111 
-  # Preserves the client's original source IP (recommended for bare-metal)
   ports:
     - name: http
       port: 80

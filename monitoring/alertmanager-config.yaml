@@ -18,7 +18,18 @@ data:
       telegram_configs:
       - bot_token: '8797232394:AAFWfzFYK4e5RdjM7yTFLXqFkS4t64MFoW0'
         chat_id: 936899591
-        message: " *Alert: {{ .GroupLabels.alertname }}*\n\n{{ range .Alerts }}{{ .Annotations.summary }}\n{{ .Annotations.description }}\n\n*Severity:* {{ .Labels.severity }}\n*Instance:* {{ .Labels.instance }}\n{{ end }}"
+        send_resolved: true
+        message: >
+          {{ if eq .Status "firing" }}
+             *ALERT: {{ .GroupLabels.alertname }}*
+          {{ else }}
+             *RESOLVED: {{ .GroupLabels.alertname }}*
+          {{ end }}
+
+          {{ range .Alerts }}
+          *Summary:* {{ .Annotations.summary }}
+          *Instance:* {{ .Labels.instance }}
+          {{ end }}
         parse_mode: "Markdown"
 ---
 apiVersion: apps/v1

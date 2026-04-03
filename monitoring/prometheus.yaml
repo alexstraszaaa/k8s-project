@@ -23,7 +23,7 @@ data:
           - targets: ['localhost:9090']
 
       - job_name: 'kubernetes-nodes'
-        scheme: https  # Change from http to https
+        scheme: https
         tls_config:
           ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
           insecure_skip_verify: true # Use this if your API certs are self-signed
