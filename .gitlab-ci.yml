@@ -89,4 +89,4 @@ update-manifests:
     - git add k8s-specifications/vote-deployment.yaml
     - git commit -m "Deploying version $CI_COMMIT_SHORT_SHA [skip ci]"
 
-    - git push https://oauth2:${PUSH_TOKEN}@gitlab.devops.tbc/akovaliovi/final-project.git HEAD:main
+    - git push http://oauth2:${PUSH_TOKEN}@gitlab.devops.tbc/akovaliovi/final-project.git HEAD:main
