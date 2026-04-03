@@ -63,3 +63,50 @@ The voting application only accepts one vote per client browser. It does not reg
 This isn't an example of a properly architected perfectly designed distributed app... it's just a simple
 example of the various types of pieces and languages you might see (queues, persistent data, etc), and how to
 deal with them in Docker at a basic level.
+
+flowchart LR
+
+%% User प्रवेश
+User[User / Client] --> MetalLB
+
+%% Load Balancing
+MetalLB[MetalLB<br/>External IP] --> Ingress
+
+Ingress[NGINX Ingress Controller<br/>/vote | /result | socket.io] --> Vote
+Ingress --> Result
+Ingress --> DB
+
+%% Application Layer
+subgraph Kubernetes Cluster (default namespace)
+Vote[Vote Pods x2]
+Result[Result Pod]
+DB[DB Pod]
+end
+
+%% CI/CD
+subgraph CI/CD Pipeline
+GitLab[GitLab CI/CD] --> Build[Build & Push Images]
+Build --> ArgoCD
+end
+
+%% GitOps
+ArgoCD[ArgoCD<br/>Auto Sync] --> Kubernetes
+
+%% Monitoring
+subgraph Monitoring Stack
+Prometheus
+Grafana
+Alertmanager
+Loki
+Promtail
+NodeExporter
+end
+
+%% Metrics & Logs
+Kubernetes --> Prometheus
+Kubernetes --> Promtail
+Promtail --> Loki
+Prometheus --> Grafana
+Loki --> Grafana
+Prometheus --> Alertmanager
+Alertmanager --> Telegram[Telegram Alerts]
