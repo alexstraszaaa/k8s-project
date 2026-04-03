@@ -39,6 +39,13 @@ spec:
             - name: sys
               mountPath: /host/sys
               readOnly: true
+          resources:
+            requests:
+              memory: "20Mi"
+              cpu: "10m"
+            limits:
+              memory: "50Mi"
+              cpu: "100m"    
       volumes:
         - name: proc
           hostPath:

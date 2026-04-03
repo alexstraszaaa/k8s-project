@@ -17,3 +17,10 @@ spec:
       containers:
       - image: alexstraszaa/final-project-worker:c5c78b3f
         name: worker
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
