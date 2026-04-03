@@ -36,10 +36,6 @@ kubectl create -f k8s-specifications/
 
 The `vote` web app is then available on port 31000 on each host of the cluster, the `result` web app is available on port 31001.
 
-To remove them, run:
-
-```shell
-kubectl delete -f k8s-specifications/
 ```
 Implemented using GitLab CI with Kubernetes runner.
 
@@ -147,15 +143,11 @@ Ingress provides access to:
 - Gitlab Repo: http://gitlab.devops.tbc/akovaliovi/final-project/
 - ArgoCD: http://172.31.100.99:31614 (Login: admin Pasword: mXWPIqJRNgsx8GUD)
 
-
+## 🏗 System Architecture
 ![Architecture](architecture.png)
+
+## ☸️ GitOps Deployment (ArgoCD)
+We use ArgoCD for continuous delivery. Below are the healthy states of our application and monitoring stacks as seen in the ArgoCD UI.
 
 ![ArgoCD](222.png)
 ![ArgoCD](333.png)
-eus
-Kubernetes --> Promtail
-Promtail --> Loki
-Prometheus --> Grafana
-Loki --> Grafana
-Prometheus --> Alertmanager
-Alertmanager --> Telegram[Telegram Alerts]
