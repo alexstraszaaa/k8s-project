@@ -23,6 +23,9 @@ spec:
             mountPath: /var/log
           - name: config
             mountPath: /etc/promtail
+        securityContext:
+          runAsUser: 0
+          privileged: true
       volumes:
         - name: logs
           hostPath:
