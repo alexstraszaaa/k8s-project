@@ -15,7 +15,7 @@ spec:
         app: result
     spec:
       containers:
-      - image: alexstraszaa/final-project-result:c5c78b3f
+      - image: alexstraszaa/final-project-result:78205864
         name: result
         ports:
         - containerPort: 80
