@@ -15,5 +15,5 @@ spec:
         app: worker
     spec:
       containers:
-      - image: alexstraszaa/final-project-worker:86ca01cf
+      - image: alexstraszaa/final-project-worker:c5c78b3f
         name: worker
