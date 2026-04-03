@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: promtail
+  namespace: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: promtail
+  template:
+    metadata:
+      labels:
+        app: promtail
+    spec:
+      serviceAccountName: promtail # You'll need to create this RBAC
+      containers:
+      - name: promtail
+        image: grafana/promtail:2.9.0
+        args:
+          - "-config.file=/etc/promtail/config.yml"
+        volumeMounts:
+          - name: logs
+            mountPath: /var/log
+          - name: config
+            mountPath: /etc/promtail
+      volumes:
+        - name: logs
+          hostPath:
+            path: /var/log
+        - name: config
+          configMap:
+            name: promtail-config
