@@ -184,3 +184,6 @@ We use ArgoCD for continuous delivery. Below are the healthy states of our appli
 
 ![ArgoCD](222.PNG)
 ![ArgoCD](333.PNG)
+---
+## Grafana and Loki Dashboard
+![Grafana](1.PNG)
