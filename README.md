@@ -14,10 +14,6 @@ Run in this directory to build and run the app:
 docker compose up
 ```
 
-The `vote` app will be running at [http://localhost:8080](http://localhost:8080), and the `results` will be at [http://localhost:8081](http://localhost:8081).
-
-Alternately, if you want to run it on a [Docker Swarm](https://docs.docker.com/engine/swarm/), first make sure you have a swarm. If you don't, run:
-
 ```shell
 docker swarm init
 ```
@@ -45,65 +41,118 @@ To remove them, run:
 ```shell
 kubectl delete -f k8s-specifications/
 ```
+Implemented using GitLab CI with Kubernetes runner.
 
-## Architecture
+Jobs:
+- 4 × Build Docker images
+- 1 × Trivy vulnerability scan
+- 1 × Update manifests for ArgoCD
 
-![Architecture diagram](architecture.excalidraw.png)
+Workflow:
+1. Build images from Dockerfiles
+2. Tag with commit SHA
+3. Push to DockerHub
+4. Update Kubernetes manifests
+5. ArgoCD syncs changes automatically
 
-* A front-end web app in [Python](/vote) which lets you vote between two options
-* A [Redis](https://hub.docker.com/_/redis/) which collects new votes
-* A [.NET](/worker/) worker which consumes votes and stores them in…
-* A [Postgres](https://hub.docker.com/_/postgres/) database backed by a Docker volume
-* A [Node.js](/result) web app which shows the results of the voting in real time
+Tools:
+- Docker-in-Docker (DinD)
+- Trivy
+- GitLab Runner (Kubernetes-Runner)
+
+---
+
+### ArgoCD
+- Watches:
+    - `k8s-specification/`
+    - `monitoring/`
+- Separate applications:
+    - App deployment
+    - Monitoring stack
+- Sync policy: automatic
+
+---
+
+### Monitoring Stack
+
+Includes:
+- Prometheus
+- Alertmanager
+- Grafana
+- Node Exporter
+- Loki
+- Promtail
+
+#### Prometheus
+- Collects metrics from:
+    - cAdvisor (CPU, memory)
+    - node_exporter
+    - MetalLB components
+- Exposed on NodePort: 32000
+
+#### Alertmanager
+- Alerts:
+    - InstanceDown
+    - CPU usage > 80%
+- Sends notifications to Telegram
+
+#### Grafana
+- Exposed on NodePort: 32001
+- Uses dashboard ID: 1860
+- Integrates Prometheus and Loki
+
+#### Loki & Promtail
+- Promtail collects logs from pods
+- Loki stores and indexes logs
+- Logs included in grafana dashboard:
+    - app-vote
+    - app-db
+    - app-result
+
+#### RBAC
+- Configured for:
+    - Prometheus
+    - Promtail
+- Includes:
+    - ServiceAccounts
+    - Roles
+    - RoleBindings
+
+---
+
+## Access
+
+| Service     | Port  |
+|------------|------|
+| Prometheus | 32000 |
+| Grafana    | 32001 |
+
+Ingress provides access to:
+- Vote page
+- Result page
+
+---
 
 ## Notes
+- All deployments use latest images from CI pipeline
+- ArgoCD ensures cluster state matches repository
+- Monitoring stack can be extended with additional alerts and dashboards
 
-The voting application only accepts one vote per client browser. It does not register additional votes if a vote has already been submitted from a client.
+---
+## Links
+- Vote app: http://akovaliovi.devops.tbc
+- Result app: http://akovaliovi.devops.tbc/result
+- Prometheus: http://172.31.100.99:32000
+- Grafana: http://172.31.100.99:32001 (admin is both login and password)
+- Gitlab Repo: http://gitlab.devops.tbc/akovaliovi/final-project/
+- ArgoCD: http://172.31.100.99:31614 (Login: admin Pasword: mXWPIqJRNgsx8GUD)
 
-This isn't an example of a properly architected perfectly designed distributed app... it's just a simple
-example of the various types of pieces and languages you might see (queues, persistent data, etc), and how to
-deal with them in Docker at a basic level.
 
-flowchart LR
+![Architecture](architecture.png)
 
-%% User प्रवेश
-User[User / Client] --> MetalLB
-
-%% Load Balancing
-MetalLB[MetalLB<br/>External IP] --> Ingress
-
-Ingress[NGINX Ingress Controller<br/>/vote | /result | socket.io] --> Vote
-Ingress --> Result
-Ingress --> DB
-
-%% Application Layer
-subgraph Kubernetes Cluster (default namespace)
-Vote[Vote Pods x2]
-Result[Result Pod]
-DB[DB Pod]
-end
-
-%% CI/CD
-subgraph CI/CD Pipeline
-GitLab[GitLab CI/CD] --> Build[Build & Push Images]
-Build --> ArgoCD
-end
-
-%% GitOps
-ArgoCD[ArgoCD<br/>Auto Sync] --> Kubernetes
-
-%% Monitoring
-subgraph Monitoring Stack
-Prometheus
-Grafana
-Alertmanager
-Loki
-Promtail
-NodeExporter
-end
-
-%% Metrics & Logs
-Kubernetes --> Prometheus
+![ArgoCD](222.png)
+![ArgoCD](333.png)
+eus
 Kubernetes --> Promtail
 Promtail --> Loki
 Prometheus --> Grafana
