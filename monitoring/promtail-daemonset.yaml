@@ -21,6 +21,7 @@ spec:
           privileged: true
         args:
           - "-config.file=/etc/promtail/config.yml"
+          - "-log.level=debug"
         volumeMounts:
           - name: logs
             mountPath: /var/log
