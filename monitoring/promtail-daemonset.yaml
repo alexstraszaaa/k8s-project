@@ -12,6 +12,7 @@ spec:
       labels:
         app: promtail
     spec:
+      hostNetwork: true
       serviceAccountName: promtail
       containers:
       - name: promtail
