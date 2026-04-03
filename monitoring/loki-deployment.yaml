@@ -37,8 +37,10 @@ metadata:
   name: loki
   namespace: monitoring
 spec:
+  type: NodePort
   ports:
     - port: 3100
       targetPort: 3100
+      nodePort: 32002
   selector:
     app: loki
