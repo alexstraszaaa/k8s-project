@@ -120,6 +120,7 @@ Includes:
     - InstanceDown
     - CPU usage > 80%
 - Sends notifications to Telegram
+![alert](images/alert.PNG)
 
 #### Grafana
 - Exposed on NodePort: 32001
@@ -176,14 +177,14 @@ Ingress provides access to:
 ---
 ## Architecture
 
-![Architecture](architecture.PNG)
+![Architecture](images/architecture.PNG)
 
 ---
 ## ☸️ GitOps Deployment (ArgoCD)
 We use ArgoCD for continuous delivery. Below are the healthy states of our application and monitoring stacks as seen in the ArgoCD UI.
 
-![ArgoCD](222.PNG)
-![ArgoCD](333.PNG)
+![ArgoCD](images/222.PNG)
+![ArgoCD](images/333.PNG)
 ---
 ## Grafana and Loki Dashboard
-![Grafana](1.PNG)
+![Grafana](images/1.PNG)
