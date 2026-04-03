@@ -1,42 +1,71 @@
-# Example Voting App
+# Kubernetes Voting App with Monitoring & GitOps
 
-A simple distributed application running across multiple Docker containers.
+## Overview
+This project deploys a voting application on Kubernetes with:
 
-## Getting started
+- MetalLB for LoadBalancer support
+- NGINX Ingress Controller for routing
+- ArgoCD for GitOps-based deployment
+- GitLab CI pipeline
+- Monitoring stack (Prometheus, Grafana, Loki, Alertmanager)
 
-Download [Docker Desktop](https://www.docker.com/products/docker-desktop) for Mac or Windows. [Docker Compose](https://docs.docker.com/compose) will be automatically installed. On Linux, make sure you have the latest version of [Compose](https://docs.docker.com/compose/install/).
+---
+## To Run
 
-This solution uses Python, Node.js, .NET, with Redis for messaging and Postgres for storage.
+kubectl apply -f k8s-specifications/ (Starts the app)
 
-Run in this directory to build and run the app:
+kubectl apply -f monitoring/ (Starts the monitoring)
 
-```shell
-docker compose up
-```
+---
+## Architecture
 
-```shell
-docker swarm init
-```
+User → MetalLB → NGINX Ingress → Services → Pods
 
-Once you have your swarm, in this directory run:
+---
 
-```shell
-docker stack deploy --compose-file docker-stack.yml vote
-```
+## Components
 
-## Run the app in Kubernetes
+### MetalLB
+- Installed via manifest in `k8s-specification/`
+- Namespace: `metallb-system`
+- Components:
+    - 1 controller pod
+    - 2 speaker pods
+- Provides external IP addresses for LoadBalancer services
+- Uses:
+    - IPAddressPool
+    - L2Advertisement (required for announcing IPs)
 
-The folder k8s-specifications contains the YAML specifications of the Voting App's services.
+---
 
-Run the following command to create the deployments and services. Note it will create these resources in your current namespace (`default` if you haven't changed it.)
+### NGINX Ingress Controller
+- Acts as the entry point to the cluster
+- Routes traffic to:
+    - Vote application
+    - Result application
+- Uses a single domain for both services
+- Handles:
+    - Static files (e.g. `/app.js`)
+    - WebSockets (`socket.io`)
 
-```shell
-kubectl create -f k8s-specifications/
-```
+---
 
-The `vote` web app is then available on port 31000 on each host of the cluster, the `result` web app is available on port 31001.
+### Application Deployment
+- Namespace: `default`
 
-```
+
+Replicas:
+- vote: 2
+- other services: 1
+
+- Uses Docker images built via CI/CD
+- Images tagged with:
+  $CI_COMMIT_SHORT_SHA
+
+---
+
+### CI/CD Pipeline
+
 Implemented using GitLab CI with Kubernetes runner.
 
 Jobs:
@@ -143,8 +172,24 @@ Ingress provides access to:
 - Gitlab Repo: http://gitlab.devops.tbc/akovaliovi/final-project/
 - ArgoCD: http://172.31.100.99:31614 (Login: admin Pasword: mXWPIqJRNgsx8GUD)
 
-## 🏗 System Architecture
+
+---
+## Architecture
+
 ![Architecture](architecture.png)
+
+![ArgoCD](222.png)
+![ArgoCD](333.png)
+
+
+
+
+
+
+
+
+
+
 
 ## ☸️ GitOps Deployment (ArgoCD)
 We use ArgoCD for continuous delivery. Below are the healthy states of our application and monitoring stacks as seen in the ArgoCD UI.
