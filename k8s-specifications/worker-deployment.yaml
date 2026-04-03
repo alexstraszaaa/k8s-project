@@ -15,5 +15,5 @@ spec:
         app: worker
     spec:
       containers:
-      - image: alexstraszaa/final-project-worker:$CI_COMMIT_SHORT_SHA
+      - image: alexstraszaa/final-project-worker:86ca01cf
         name: worker

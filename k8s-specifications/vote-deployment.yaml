@@ -15,7 +15,7 @@ spec:
         app: vote
     spec:
       containers:
-      - image: alexstraszaa/final-project-vote:5d8b5947
+      - image: alexstraszaa/final-project-vote:86ca01cf
         name: vote
         ports:
         - containerPort: 80
