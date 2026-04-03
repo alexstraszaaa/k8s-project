@@ -15,7 +15,7 @@ spec:
         app: vote
     spec:
       containers:
-      - image: alexstraszaa/final-project-vote:$CI_COMMIT_SHORT_SHA
+      - image: alexstraszaa/final-project-vote:5d8b5947
         name: vote
         ports:
         - containerPort: 80
