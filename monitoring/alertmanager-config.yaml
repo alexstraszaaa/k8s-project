@@ -16,7 +16,7 @@ data:
     receivers:
     - name: 'telegram-notifications'
       telegram_configs:
-      - bot_token: '8797232394:AAFWfzFYK4e5RdjM7yTFLXqFkS4t64MFoW0'
+      - bot_token: '$BOT_TOKEN'
         chat_id: 936899591
         send_resolved: true
         message: >
